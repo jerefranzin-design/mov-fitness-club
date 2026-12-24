@@ -1,0 +1,16 @@
+{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const wa=(a,t)=>{a.href="https://wa.me/5532988871832?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener"};
+$$("[data-wa]").forEach(a=>wa(a,"Olá! Vi o site da M.O.V. e quero saber como começar a treinar."));$("[data-year]").textContent=new Date().getFullYear();
+// títulos: palavras sobem e o ponto quadrado cai no fim
+$$("h2[data-w]").forEach(el=>{const w=el.textContent.trim().split(/\s+/);el.replaceChildren(...w.flatMap((x,i)=>{const o=document.createElement("span");o.className="w";o.style.setProperty("--i",i);o.textContent=x;if(i==w.length-1){const q=document.createElement("i");q.className="q";o.append(q)}return i?[" ",o]:[o]}))});
+const nav=$(".nav"),bg=$(".nav__b"),abre=v=>{nav.classList.toggle("open",v);bg.setAttribute("aria-expanded",v);bg.setAttribute("aria-label",v?"Fechar menu":"Abrir menu")};bg.onclick=()=>abre(!nav.classList.contains("open"));$$(".nav__c a").forEach(a=>a.onclick=()=>abre(false));
+// horário de Muriaé
+const S=[6,21],H={0:null,1:S,2:S,3:S,4:S,5:S,6:[9,11.5]},D=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],f=h=>(h|0)+"h"+(h%1?"30":"");
+const hora=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value])),d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday),h=+p.hour+p.minute/60,o=H[d],on=!!o&&h>=o[0]&&h<o[1];let s;
+if(on)s=`até as ${f(o[1])} de hoje`;else if(o&&h<o[0])s=`abre hoje às ${f(o[0])}`;else{let k=1;while(!H[(d+k)%7])k++;const q=(d+k)%7;s=`abre ${k==1?"amanhã":D[q]} às ${f(H[q][0])}`}
+document.body.classList.toggle("on",on);$("[data-est]").textContent=on?"Aberta agora":"Fechada agora";$("[data-status]").textContent=s;$("[data-status2]").textContent=on?"Aberta agora, "+s:s[0].toUpperCase()+s.slice(1);$$(".dias li").forEach(l=>l.classList.toggle("hoje",+l.dataset.d==d))};hora();setInterval(hora,6e4);
+// monte o seu M.O.V.
+const E={},T={Manhã:"de manhã",Tarde:"à tarde",Noite:"à noite"},frase=()=>{const m=E.M&&E.M.toLowerCase().replace("hyrox","Hyrox"),o=E.O&&E.O.toLowerCase(),v=E.V&&T[E.V],P=[m&&`Quero fazer ${m}`,o&&(m?`para ${o}`:`Quero ${o}`),v&&(m||o?v:`Quero treinar ${v}`)].filter(Boolean);const X=P.join(", ").replace(", para "," para ");$("[data-frase]").textContent=P.length?X+".":"Escolha a primeira letra.";wa($("[data-monta]"),P.length?`Olá! Vi o site da M.O.V. ${X}. Como faço para começar?`:"Olá! Vi o site da M.O.V. e quero saber como começar a treinar.")};
+$$(".g").forEach(g=>{const b=[...g.querySelectorAll("button")];b.forEach(x=>x.onclick=()=>{const era=x.getAttribute("aria-pressed")=="true";b.forEach(y=>y.setAttribute("aria-pressed",!era&&y==x));g.classList.remove("ok");void g.offsetWidth;g.classList.toggle("ok",!era);E[g.dataset.g]=era?"":x.textContent;frase()})});frase();
+new IntersectionObserver(([e])=>{nav.classList.toggle("s",!e.isIntersecting);$(".wa").classList.toggle("off",e.isIntersecting)},{rootMargin:"-70px 0px 0px"}).observe($(".topo__l"));
+const olho=new IntersectionObserver(es=>es.forEach(({isIntersecting:v,target:e})=>{if(v){olho.unobserve(e);e.classList.add("v")}}),{threshold:.12,rootMargin:"0px 0px -5% 0px"});$$("[data-v],[data-w]").forEach(e=>olho.observe(e))}
